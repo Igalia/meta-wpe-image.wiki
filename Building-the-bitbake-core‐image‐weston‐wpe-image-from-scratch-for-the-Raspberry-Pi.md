@@ -1,5 +1,35 @@
 # Building the bitbake core-image-weston-wpe image from scratch for the Raspberry Pi
 
+## QuickStart steps
+
+```bash
+CI_COMMIT_REF_NAME="main-next"
+YOCTO_RELEASE="nanbield"
+mkdir -p ~/devel/image-wpe-bsp/
+cd ~/devel/image-wpe-bsp
+repo init -u https://github.com/Igalia/meta-wpe-image.git -m manifest-"${YOCTO_RELEASE}".xml -b "${CI_COMMIT_REF_NAME}"
+repo sync --force-sync
+pushd sources/meta-wpe-image/
+git fetch --all
+git checkout main-next
+popd
+```
+
+``` bash
+export MACHINE=raspberrypi3-64-mesa
+export DISTRO=wpe
+export BUILD_ENV=${MACHINE}-wpe
+
+cd    ~/devel/image-wpe-bsp/
+# source setup-environment targetname   machine    distro    bblayers    presets          --update-config
+source setup-environment   ${BUILD_ENV} ${MACHINE} ${DISTRO} layers.raspberrypi     conf.wpe-2_42    --update-config
+```
+
+```  bash
+export IMAGE=core-image-weston-wpe
+bitbake ${IMAGE}
+```
+
 ## Getting the sources:
 
 *repo is a tool from the chromium project depot_tools to handle projects repositories, check  [here](https://commondatastorage.googleapis.com/chrome-infra-docs/flat/depot_tools/docs/html/depot_tools_tutorial.html#_setting_up) how to download it.*
@@ -116,7 +146,7 @@ wpewebkit:
 the resulting image will be located at `${TMPDIR}/deploy/images/${MACHINE}/${IMAGE}-${MACHINE}.wic.bz2` and others.
 
 
-## Flashing the SDcard
+## Flashing the SDCard
 
   ``` sh
   # Pay attention to the device the write, it depends on your system, and
