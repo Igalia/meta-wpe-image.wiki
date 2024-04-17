@@ -3,7 +3,7 @@
 ## QuickStart steps
 
 ```bash
-CI_COMMIT_REF_NAME="main-next"
+CI_COMMIT_REF_NAME="main"
 YOCTO_RELEASE="nanbield"
 mkdir -p ~/devel/image-wpe-bsp/
 cd ~/devel/image-wpe-bsp
@@ -11,7 +11,7 @@ repo init -u https://github.com/Igalia/meta-wpe-image.git -m manifest-"${YOCTO_R
 repo sync --force-sync
 pushd sources/meta-wpe-image/
 git fetch --all
-git checkout main-next
+git checkout main
 popd
 ```
 
@@ -35,7 +35,7 @@ bitbake ${IMAGE}
 *repo is a tool from the chromium project depot_tools to handle projects repositories, check  [here](https://commondatastorage.googleapis.com/chrome-infra-docs/flat/depot_tools/docs/html/depot_tools_tutorial.html#_setting_up) how to download it.*
 
   ```bash
-  CI_COMMIT_REF_NAME="main-next"
+  CI_COMMIT_REF_NAME="main"
   YOCTO_RELEASE="nanbield"
 
   mkdir -p ~/devel/image-wpe-bsp/
@@ -44,7 +44,7 @@ bitbake ${IMAGE}
   repo sync --force-sync
   pushd sources/meta-wpe-image/
   git fetch --all
-  git checkout main-next
+  git checkout main
   popd
   ```
 
