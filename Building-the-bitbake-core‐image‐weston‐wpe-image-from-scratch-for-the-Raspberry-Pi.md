@@ -22,7 +22,7 @@ export BUILD_ENV=${MACHINE}-wpe
 
 cd    ~/devel/image-wpe-bsp/
 # source setup-environment targetname   machine    distro    bblayers    presets          --update-config
-source setup-environment   ${BUILD_ENV} ${MACHINE} ${DISTRO} layers.raspberrypi     conf.wpe-2_42    --update-config
+source setup-environment   ${BUILD_ENV} ${MACHINE} ${DISTRO} layers.raspberrypi     conf.wpe-2_44    --update-config
 ```
 
 ```  bash
@@ -58,7 +58,7 @@ bitbake ${IMAGE}
   cd    ~/devel/image-wpe-bsp/
 
   # source setup-environment targetname   machine    distro    bblayers    presets          --update-config
-  source setup-environment   ${BUILD_ENV} ${MACHINE} ${DISTRO} layers.raspberrypi     conf.wpe-2_42    --update-config
+  source setup-environment   ${BUILD_ENV} ${MACHINE} ${DISTRO} layers.raspberrypi     conf.wpe-2_44    --update-config
   # or ... (to build WPE from Trunk)
   # source setup-environment   ${BUILD_ENV} ${MACHINE} ${DISTRO} layers.raspberrypi     conf.wpe-nightly --update-config
   # or to avoid rewriting configuration
@@ -70,7 +70,7 @@ bitbake ${IMAGE}
 
 
 
-In the build conf dir (the `setup-environment` script moved you to this directory already), edit `conf/presets/wpe-2_42.conf` according with your preferences.
+In the build conf dir (the `setup-environment` script moved you to this directory already), edit `conf/presets/wpe-2_44.conf` according with your preferences.
 
 
 ``` sh
@@ -81,7 +81,7 @@ PREFERRED_VERSION_cog = "trunk+%"
 PREFERRED_VERSION_libwpe = "1.14.%"
 PREFERRED_VERSION_wpebackend-fdo = "1.14.%"
 PREFERRED_VERSION_wpebackend-rdk = "1.20200213"
-# PREFERRED_VERSION_wpewebkit = "2.42.%"
+# PREFERRED_VERSION_wpewebkit = "2.44.%"
 PREFERRED_VERSION_wpewebkit = "trunk+%"
 ```
 
@@ -125,8 +125,8 @@ wpebackend-fdo:
   meta-webkit          devupstream
   meta                 1.14.2
 wpewebkit:
+  meta-webkit          2.44.1
   meta-webkit          2.42.5
-  meta-webkit          2.40.5
   meta-webkit          1.downstream-20180424
 
 ```
